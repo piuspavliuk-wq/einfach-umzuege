@@ -102,7 +102,7 @@ function page(city) {
   const from = d.local[1].price;
   // ≤ 60 Zeichen, damit Google nichts abschneidet; „Umzugsfirma <Stadt>" steht in Beschreibung und Seite
   const title = `Umzug ${city.short} zum Festpreis | Einfach Umzüge`;
-  const description = `Umzugsfirma für ${city.name}: Umzug zum Festpreis ab ${eur(d.local[0].price)}, voll versichert, auch samstags. Preis in 60 Sekunden online berechnen!`;
+  const description = `Umzugsfirma für ${city.name}: Umzug zum Festpreis ab ${eur(d.local[0].price)}, auch samstags. Preis in 60 Sekunden online berechnen!`;
   const calcUrl = `/?von=${encodeURIComponent(city.db)}#rechner`;
 
   const intro = isBase
@@ -155,14 +155,14 @@ function page(city) {
       <div class="container-x pt-8 pb-14 sm:pb-20">
         <p class="text-sm text-navy-700">Umzugsfirma ${esc(city.name)} · ${esc(city.state)}</p>
         <h1 id="hero-title" class="mt-4 max-w-3xl text-[clamp(2rem,7vw,3.75rem)] leading-[1.08] font-bold tracking-tight">Umzug ${esc(city.short)} zum Festpreis</h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-navy-700">${intro} Ihr Familienbetrieb für Privatumzüge, Seniorenumzüge und Jobcenter-Umzüge in ${esc(city.name)} – voll versichert, Montag bis Samstag.</p>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-navy-700">${intro} Ihr Familienbetrieb für Privatumzüge, Seniorenumzüge und Jobcenter-Umzüge in ${esc(city.name)} – Montag bis Samstag.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="${calcUrl}" class="btn-primary">Preis für ${esc(city.short)} berechnen</a>
           <a data-whatsapp href="https://wa.me/${COMPANY.whatsapp}" target="_blank" rel="noopener" class="btn-outline"><svg class="size-5 text-[#25D366]"><use href="#i-whatsapp"/></svg> WhatsApp</a>
         </div>
         <ul class="mt-8 flex flex-col gap-2 text-sm font-medium sm:flex-row sm:flex-wrap sm:gap-x-6">
           <li><span class="text-accent">✓</span> Festpreisgarantie</li>
-          <li><span class="text-accent">✓</span> Voll versichert</li>
+          <li><span class="text-accent">✓</span> Gesetzliche Haftung inklusive – 620&nbsp;€ je m³</li>
           <li><span class="text-accent">✓</span> Zahlung über Jobcenter möglich</li>
         </ul>
       </div>
