@@ -151,3 +151,15 @@ select.field {
 .collapsible-inner { min-height: 0; }
 .collapsible.is-collapsed > .collapsible-inner, .collapsible.is-animating > .collapsible-inner { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .collapsible { transition: none; } }
+
+/* Einsatzgebiet-Karte (scripts/build-map.mjs): Größen in SVG-Einheiten, auf dem Handy größer, da die Karte schrumpft */
+.map text { font-size: 16px; font-weight: 600; fill: #0f172a; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
+.map .map-km { font-weight: 500; fill: #334155; }
+.map .map-local, .map .map-home { font-weight: 700; }
+.map .map-home { font-size: 18px; }
+.map .map-ring { font-weight: 700; fill: #c2410c; }
+@media (max-width: 639px) {
+  .map text { font-size: 25px; }
+  .map .map-home { font-size: 27px; }
+  .map .map-km, .map .map-minor { display: none; }
+}
