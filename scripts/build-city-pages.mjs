@@ -4,7 +4,7 @@
 // Läuft automatisch vor `npm run dev` / `npm run build`.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { estimate, roadKm } from '../src/calculator.js';
-import { BASE, COMPANY } from '../src/config.js';
+import { BASE, COMPANY, KLEINUNTERNEHMER } from '../src/config.js';
 
 const SITE = 'https://www.einfach-umzuege.de';
 const root = new URL('../', import.meta.url);
@@ -172,7 +172,7 @@ function page(city) {
       <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div>
           <h2 id="preise-title" class="h2">Was kostet ein Umzug in ${esc(city.short)}?</h2>
-          <p class="mt-4 leading-relaxed text-navy-700">Beispielpreise für einen Umzug innerhalb von ${esc(city.name)} – Erdgeschoss, ohne Zusatzleistungen, ${isBase ? 'ohne Anfahrtskosten' : 'Anfahrt ab Raunheim inklusive'}. Etage, Aufzug, Verpackung oder Möbelmontage berechnen Sie im Rechner.</p>
+          <p class="mt-4 leading-relaxed text-navy-700">Beispielpreise für einen Umzug innerhalb von ${esc(city.name)} – Erdgeschoss, ohne Zusatzleistungen, ${isBase ? 'ohne Anfahrtskosten' : 'Anfahrt ab Raunheim inklusive'}. Etage, Aufzug, Verpackung oder Möbelmontage berechnen Sie im Rechner.${KLEINUNTERNEHMER ? ' Alle Preise sind Endpreise, gemäß § 19 UStG ohne Umsatzsteuer.' : ''}</p>
           <a href="${calcUrl}" class="mt-6 inline-block font-semibold text-accent hover:text-accent-dark">Genauen Preis berechnen →</a>
         </div>
         <table class="w-full text-left">

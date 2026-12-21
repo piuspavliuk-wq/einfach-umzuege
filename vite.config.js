@@ -22,6 +22,7 @@ export default defineConfig({
         impressum: resolve(dir, 'impressum.html'),
         datenschutz: resolve(dir, 'datenschutz.html'),
         agb: resolve(dir, 'agb.html'),
+        danke: resolve(dir, 'danke.html'),
         umzug: resolve(dir, 'umzug/index.html'),
         ...cityPages,
       },

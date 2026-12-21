@@ -54,35 +54,10 @@ function summary(p) {
 }
 
 
-// --- Rückmeldung nach dem Absenden: deutlich sichtbar statt kleiner Statuszeile ---
-const el = (tag, className, ...children) => {
-  const e = document.createElement(tag);
-  if (className) e.className = className;
-  e.append(...children);
-  return e;
-};
-
-/** Formular durch eine Erfolgsmeldung ersetzen; „Neue Anfrage" bringt es zurück */
-function showSuccess(form, { title, text, details = [] }) {
-  const check = el('span', 'grid size-12 shrink-0 place-items-center rounded-full bg-[#16a34a] text-white');
-  check.innerHTML = '<svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-  const again = el('button', 'mt-5 text-sm font-semibold text-navy-700 underline underline-offset-4 hover:text-navy', 'Weitere Anfrage senden');
-  again.type = 'button';
-  const panel = el('div', 'success-panel mt-6 rounded-lg border border-[#16a34a]/30 bg-[#f0fdf4] p-6 sm:col-span-3',
-    el('div', 'flex items-start gap-4', check,
-      el('div', '',
-        el('p', 'text-xl font-bold', title),
-        el('p', 'mt-1 leading-relaxed text-navy-700', text),
-        ...(details.length ? [el('ul', 'mt-3 space-y-1 text-sm text-navy-700', ...details.map((d) => el('li', '', d)))] : []),
-      )),
-    again);
-  panel.setAttribute('role', 'status');
-  panel.tabIndex = -1;
-  form.hidden = true;
-  form.after(panel);
-  panel.focus({ preventScroll: true });
-  panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-  again.addEventListener('click', () => { panel.remove(); form.hidden = false; });
+/** Weiter zur Danke-Seite. Angaben per sessionStorage, damit Name und Telefon nicht in der URL stehen */
+function goToThanks(info) {
+  try { sessionStorage.setItem('danke', JSON.stringify(info)); } catch { /* Seite zeigt dann den allgemeinen Text */ }
+  location.assign('/danke');
 }
 
 /** Button während des Sendens sperren und beschriften */
@@ -137,7 +112,8 @@ export function initLeadForm(form, getEstimate) {
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || res.statusText);
       form.reset();
-      showSuccess(form, {
+      goToThanks({
+        type: 'anfrage',
         title: `Vielen Dank, ${data.firstName}!`,
         text: 'Ihre Anfrage ist bei uns angekommen. Wir rufen Sie meist innerhalb von 1 Stunde zurück (Mo–Sa, 7–20 Uhr) und bestätigen Ihren Festpreis.',
         details: [`Umzug: ${data.from} → ${data.to}`, `Ihr Festpreis: ${eur.format(data.price)}`, `Wir erreichen Sie unter: ${data.phone}`, `Eine Bestätigung geht an: ${data.email}`],
@@ -191,7 +167,8 @@ export function initCallbackForm(form) {
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || res.statusText);
       form.reset();
-      showSuccess(form, {
+      goToThanks({
+        type: 'rueckruf',
         title: `Danke, ${name.trim()}!`,
         text: `Ihre Rückruf-Anfrage ist angekommen. Wir rufen Sie unter ${phone.trim()} zurück – meist innerhalb von 1 Stunde (Mo–Sa, 7–20 Uhr).`,
       });

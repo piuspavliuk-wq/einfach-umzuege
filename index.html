@@ -36,7 +36,7 @@
     ],
     "priceRange": "€€",
     "currenciesAccepted": "EUR",
-    "paymentAccepted": "Bar, Überweisung, EC-Karte, Kostenübernahme Jobcenter",
+    "paymentAccepted": "Bar, Überweisung, Kostenübernahme Jobcenter",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Römerstraße 16",
@@ -90,7 +90,7 @@
     "mainEntity": [
       { "@type": "Question", "name": "Ist mein Umzugsgut versichert?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Jeder Umzug ist über unsere Transportversicherung abgesichert. Die gesetzliche Haftung nach HGB (620 € je m³ Umzugsgut) ist immer inklusive; auf Wunsch erweitern wir den Schutz bis zum vollen Neuwert." } },
       { "@type": "Question", "name": "Übernimmt das Jobcenter die Umzugskosten?", "acceptedAnswer": { "@type": "Answer", "text": "Wenn der Umzug notwendig ist und das Jobcenter vorab zustimmt, werden die Kosten in der Regel übernommen (§ 22 Abs. 6 SGB II). Wir erstellen Ihnen kostenlos die benötigten Kostenvoranschläge und rechnen auf Wunsch direkt mit dem Jobcenter ab." } },
-      { "@type": "Question", "name": "Wie kann ich bezahlen?", "acceptedAnswer": { "@type": "Answer", "text": "Sie zahlen erst nach dem erfolgreichen Umzug – bar, per EC-Karte oder per Überweisung. Bei Jobcenter-Umzügen erfolgt die Zahlung direkt durch das Amt." } },
+      { "@type": "Question", "name": "Wie kann ich bezahlen?", "acceptedAnswer": { "@type": "Answer", "text": "Sie zahlen erst nach dem erfolgreichen Umzug – bar oder per Überweisung. Bei Jobcenter-Umzügen erfolgt die Zahlung direkt durch das Amt." } },
       { "@type": "Question", "name": "Ist der Preis aus dem Rechner verbindlich?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Der Preis aus unserem Rechner ist Ihr Festpreis – vorausgesetzt, Ihre Angaben stimmen (Wohnfläche, Möblierung, Etagen, Aufzug, besondere Gegenstände und Zusatzleistungen). Wir bestätigen ihn kurz telefonisch. Stellt sich am Umzugstag heraus, dass etwas nicht angegeben war – z. B. ein zusätzlicher Kellerraum oder ein Klavier –, sprechen wir einen Aufpreis vorher mit Ihnen ab, nie ohne Ihre Zustimmung." } },
       { "@type": "Question", "name": "Welche Tipps gibt es zum Packen?", "acceptedAnswer": { "@type": "Answer", "text": "Beginnen Sie 2–3 Wochen vorher mit selten genutzten Dingen, packen Sie Kartons maximal 20 kg schwer, schwere Sachen unten, und beschriften Sie jeden Karton mit Zielraum und Inhalt. Wertsachen und Dokumente transportieren Sie am besten selbst." } }
     ]
@@ -170,7 +170,7 @@
             <input type="range" id="q-sqm-range" min="15" max="250" step="5" value="70" data-sync="q-sqm" class="slider" aria-label="Wohnfläche Schieberegler" />
           </div>
           <div class="mt-6 flex items-end justify-between gap-4 border-t border-navy pt-4" aria-live="polite">
-            <p class="text-sm text-navy-700">Ihr Festpreis<br />inkl. MwSt.</p>
+            <p class="text-sm text-navy-700">Ihr Festpreis<br />(Endpreis)<span data-kleinunternehmer hidden class="block text-xs">Gemäß § 19 UStG ohne Umsatzsteuer</span></p>
             <p data-price class="text-4xl font-bold tracking-tight tabular-nums">–</p>
           </div>
           <button type="button" data-secure class="btn-primary mt-5 w-full">Diesen Festpreis sichern</button>
@@ -332,7 +332,7 @@
 
             <div class="mt-12 border-t border-navy pt-6" aria-live="polite">
               <div class="flex items-end justify-between gap-4">
-                <p class="text-sm text-navy-700">Ihr Festpreis<br />inkl. MwSt.</p>
+                <p class="text-sm text-navy-700">Ihr Festpreis<br />(Endpreis)<span data-kleinunternehmer hidden class="block text-xs">Gemäß § 19 UStG ohne Umsatzsteuer</span></p>
                 <p id="price" data-price class="text-5xl font-bold tracking-tight tabular-nums sm:text-6xl">–</p>
               </div>
               <details class="mt-3 text-sm text-navy-700">
@@ -439,11 +439,11 @@
             <figure class="flex gap-4 sm:block">
               <picture class="w-28 shrink-0 sm:w-auto">
                 <source type="image/webp" srcset="/photos/bohdan.webp" />
-                <img src="/photos/bohdan.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Bohdan Pavliuk, Gründer und Geschäftsführer von Einfach Umzüge" class="aspect-[4/5] w-full rounded-lg bg-slate-100 object-cover" />
+                <img src="/photos/bohdan.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Bohdan Pavliuk, Gründer und Inhaber von Einfach Umzüge" class="aspect-[4/5] w-full rounded-lg bg-slate-100 object-cover" />
               </picture>
               <figcaption class="sm:mt-4">
                 <p class="text-lg font-bold">Bohdan Pavliuk</p>
-                <p class="text-sm font-semibold text-accent">Gründer &amp; Geschäftsführer</p>
+                <p class="text-sm font-semibold text-accent">Gründer &amp; Inhaber</p>
                 <p class="mt-2 text-sm leading-relaxed text-navy-700">Ihr Ansprechpartner vom ersten Anruf bis zur Schlüsselübergabe. Er plant den Ablauf, erstellt Ihren Festpreis und sorgt dafür, dass alles wie vereinbart läuft.</p>
               </figcaption>
             </figure>
@@ -539,7 +539,7 @@
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold [&::-webkit-details-marker]:hidden">
               <h3>Wie kann ich bezahlen?</h3><span class="text-xl font-light group-open:rotate-45 transition">+</span>
             </summary>
-            <p class="pb-6 leading-relaxed text-navy-700">Sie zahlen erst nach dem erfolgreichen Umzug – bar, per EC-Karte oder per Überweisung. Bei Jobcenter-Umzügen erfolgt die Zahlung direkt durch das Amt.</p>
+            <p class="pb-6 leading-relaxed text-navy-700">Sie zahlen erst nach dem erfolgreichen Umzug – bar oder per Überweisung. Bei Jobcenter-Umzügen erfolgt die Zahlung direkt durch das Amt.</p>
           </details>
           <details class="group" name="faq">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold [&::-webkit-details-marker]:hidden">
@@ -603,13 +603,14 @@
 
   <footer class="border-t border-line pb-20 text-sm text-navy-700 md:pb-0">
     <div class="container-x flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-      <p>© <span data-year>2026</span> Einfach Umzüge · 65479 Raunheim · <a href="mailto:anfrage@einfach-umzuege.de" class="hover:text-navy">anfrage@einfach-umzuege.de</a></p>
+      <p>© <span data-year>2027</span> Einfach Umzüge · 65479 Raunheim · <a href="mailto:anfrage@einfach-umzuege.de" class="hover:text-navy">anfrage@einfach-umzuege.de</a></p>
       <nav aria-label="Rechtliches">
         <ul class="flex flex-wrap gap-x-6 gap-y-2">
           <li><a href="/umzug/" class="hover:text-navy">Einsatzorte</a></li>
           <li><a href="/impressum.html" class="hover:text-navy">Impressum</a></li>
           <li><a href="/datenschutz.html" class="hover:text-navy">Datenschutz</a></li>
           <li><a href="/agb.html" class="hover:text-navy">AGB</a></li>
+          <li data-tracking-only hidden><button type="button" data-consent-open class="hover:text-navy">Cookie-Einstellungen</button></li>
         </ul>
       </nav>
     </div>

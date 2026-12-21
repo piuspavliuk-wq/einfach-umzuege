@@ -9,7 +9,10 @@
 // Optional: andere Empfänger-Adresse. Leer = E-Mail an das Google-Konto, dem dieses Skript gehört.
 const NOTIFY_EMAIL = ''; // z. B. 'name@gmail.com' – im Google-Editor eintragen, nicht im öffentlichen Repo
 // Wird unter der /exec-URL angezeigt – so lässt sich prüfen, ob die neue Version veröffentlicht ist
-const VERSION = 5;
+const VERSION = 6;
+// true = Hinweis nach § 19 UStG in der Bestätigung (gleicher Schalter wie in src/config.js)
+const KLEINUNTERNEHMER = true;
+const PRICE_LABEL = `Ihr Festpreis (Endpreis${KLEINUNTERNEHMER ? ', gemäß § 19 UStG ohne Umsatzsteuer' : ''})`;
 
 // Rückruf-Wünsche gehen zusätzlich immer an diese Adresse(n), Komma-getrennt
 const CALLBACK_EMAIL = 'anfrage@einfach-umzuege.de';
@@ -180,7 +183,7 @@ function sendCustomerConfirmation(row) {
          <b>${esc(row.phone)}</b> an und bestätigen Ihren Festpreis.</p>
       <p style="background:#FFF7ED;border-left:3px solid #F97316;padding:10px 14px;margin:16px 0">📞 Wir rufen Sie von <b>${COMPANY.phone}</b> an – speichern Sie gern unsere Nummer, damit Sie uns erkennen.</p>
       <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:16px 20px;margin:20px 0">
-        <p style="margin:0;color:#64748B;font-size:13px">Ihr Festpreis inkl. MwSt.</p>
+        <p style="margin:0;color:#64748B;font-size:13px">${PRICE_LABEL}</p>
         <p style="margin:2px 0 12px;font-size:28px;font-weight:bold">${esc(row.price)} €</p>
         <table style="border-collapse:collapse;width:100%;font-size:14px">
           ${lines.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#64748B;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:4px 0">${esc(v)}</td></tr>`).join('')}
@@ -197,7 +200,7 @@ function sendCustomerConfirmation(row) {
     `${greeting},`, '',
     `vielen Dank für Ihre Anfrage! Wir rufen Sie meist innerhalb von 1 Stunde (Mo–Sa, 7–20 Uhr) unter ${row.phone} an und bestätigen Ihren Festpreis.`, '',
     `Wir rufen Sie von ${COMPANY.phone} an – speichern Sie gern unsere Nummer.`, '',
-    `Ihr Festpreis inkl. MwSt.: ${row.price} €`, ...lines.map(([k, v]) => `${k}: ${v}`), '',
+    `${PRICE_LABEL}: ${row.price} €`, ...lines.map(([k, v]) => `${k}: ${v}`), '',
     'Der Festpreis gilt, wenn Ihre Angaben stimmen. Einen Aufpreis gibt es nie ohne Ihre Zustimmung.', '',
     `Fragen? Antworten Sie auf diese E-Mail, rufen Sie an (${COMPANY.phone}) oder schreiben Sie per WhatsApp.`, '',
     'Viele Grüße', 'Bohdan, Vasyl und Oleksandr Pavliuk', 'Einfach Umzüge', '', COMPANY.address,

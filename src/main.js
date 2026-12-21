@@ -1,5 +1,6 @@
 import './style.css';
-import { COMPANY } from './config.js';
+import { COMPANY, KLEINUNTERNEHMER } from './config.js';
+import './analytics.js';
 import { initCalculator } from './calculator.js';
 import { initCallbackForm, initLeadForm } from './lead.js';
 
@@ -32,7 +33,8 @@ matchMedia('(min-width: 768px)').addEventListener('change', () => setMenu(false)
 const calc = document.querySelector('#rechner');
 if (calc) initCalculator(calc).then((getEstimate) => initLeadForm(calc.querySelector('#lead-form'), getEstimate));
 
-document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = Math.max(2027, new Date().getFullYear()); });
+document.querySelectorAll('[data-kleinunternehmer]').forEach((el) => { el.hidden = !KLEINUNTERNEHMER; });
 
 // Rückruf-Formular (Startseite und Standortseiten)
 document.querySelectorAll('form[data-callback]').forEach(initCallbackForm);

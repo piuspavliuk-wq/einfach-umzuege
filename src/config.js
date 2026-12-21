@@ -12,6 +12,14 @@ export const COMPANY = {
 // Leer lassen → Anfrage wird als vorausgefüllte WhatsApp-Nachricht geöffnet.
 export const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzJtClQCrL1ivkO470ue-UTHxeTj2Hp1nJ3Dr9xPwF9OXWBLRbf-ZsSzOS4QZHsmWh_Jw/exec';
 
+// true = Hinweis „Gemäß § 19 UStG ohne Umsatzsteuer" bei den Preisen anzeigen.
+// Nur einschalten, wenn die Kleinunternehmerregelung wirklich gilt (gleicher Schalter in google-apps-script/Code.gs).
+export const KLEINUNTERNEHMER = true;
+
+// Google Tag: Mess-ID (G-… oder AW-…). Leer = kein Tracking und kein Cookie-Hinweis.
+// Geladen wird es erst nach Einwilligung des Besuchers (src/analytics.js).
+export const GOOGLE_TAG_ID = '';
+
 // Firmensitz: Startpunkt der Anfahrt
 export const BASE = { name: 'Raunheim', lat: 50.0097, lon: 8.4536 };
 

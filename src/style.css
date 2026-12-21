@@ -126,10 +126,6 @@ select.field {
 .city-list { min-width: min(20rem, calc(100vw - 2rem)); }
 #q-to-listbox { left: auto; }
 
-/* Erfolgsmeldung nach dem Absenden */
-@keyframes success-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
-.success-panel { animation: success-in .35s ease-out both; outline: none; }
-@media (prefers-reduced-motion: reduce) { .success-panel { animation: none; } }
 
 /* Burger-Menü (Handy): Panel gleitet ein, ☰ wird zu ✕ */
 .burger { position: relative; display: block; width: 22px; height: 14px; }
