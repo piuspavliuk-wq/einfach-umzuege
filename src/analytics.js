@@ -16,11 +16,14 @@ function load() {
   if (loaded) return;
   loaded = true;
   window.dataLayer = window.dataLayer || [];
+  // Google Ads braucht im EWR die ausdrücklichen Einwilligungssignale; geladen wird ohnehin nur nach „Akzeptieren"
+  gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
   gtag('js', new Date());
-  gtag('config', GOOGLE_TAG_ID);
+  const isContainer = GOOGLE_TAG_ID.startsWith('GTM-');
+  if (!isContainer) gtag('config', GOOGLE_TAG_ID); // im GTM-Container ist das Ziel schon eingerichtet
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_TAG_ID)}`;
+  script.src = `https://www.googletagmanager.com/${isContainer ? 'gtm.js' : 'gtag/js'}?id=${encodeURIComponent(GOOGLE_TAG_ID)}`;
   document.head.append(script);
   pending.splice(0).forEach(([name, params]) => gtag('event', name, params));
 }

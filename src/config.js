@@ -16,9 +16,9 @@ export const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzJtClQCrL
 // Nur einschalten, wenn die Kleinunternehmerregelung wirklich gilt (gleicher Schalter in google-apps-script/Code.gs).
 export const KLEINUNTERNEHMER = true;
 
-// Google Tag: Mess-ID (G-… oder AW-…). Leer = kein Tracking und kein Cookie-Hinweis.
+// Google Tag: GTM-… (Container, enthält Google Ads AW-18611195399), AW-… oder G-…. Leer = kein Tracking und kein Cookie-Hinweis.
 // Geladen wird es erst nach Einwilligung des Besuchers (src/analytics.js).
-export const GOOGLE_TAG_ID = '';
+export const GOOGLE_TAG_ID = 'GTM-N6R49238';
 
 // Frühester buchbarer Umzugstermin (Eröffnung). Liegt das Datum in der Vergangenheit, gilt automatisch „ab heute".
 export const FIRST_DATE = '2027-01-02';
