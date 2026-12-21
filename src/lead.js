@@ -1,4 +1,4 @@
-import { COMPANY, FORM_ENDPOINT } from './config.js';
+import { COMPANY, FIRST_DATE, FORM_ENDPOINT } from './config.js';
 
 const eur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 
@@ -14,7 +14,7 @@ function payload({ input, result }, lead) {
     input.washer && 'Waschmaschine',
     input.bigWardrobe && 'Schrank > 2 m',
     input.cellar && 'Keller/Dachboden',
-  ].filter(Boolean).join(', ') || 'keine';
+  ].filter(Boolean).join(', ') || 'keine Zusatzleistungen';
   const fillText = { wenig: 'wenig möbliert', normal: 'normal möbliert', voll: 'voll möbliert' }[input.fill] ?? '';
   const floor = (n, lift) => `${n === 0 ? 'EG' : `${n}. OG`} ${lift ? 'mit' : 'ohne'} Aufzug`;
   return {
@@ -76,11 +76,26 @@ const showError = (status, ...nodes) => {
 
 const whatsappUrl = (text) => `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(text)}`;
 
+/** Nur vollständige Nummern: beginnt mit 0 oder + und hat mindestens 8 Ziffern – sonst ist kein Rückruf möglich */
+function checkPhone(input) {
+  const check = () => {
+    const v = input.value.trim();
+    const digits = v.replace(/\D/g, '').length;
+    const valid = /^\(?[+0][\d\s()/.-]*$/.test(v) && digits >= 8 && digits <= 16;
+    input.setCustomValidity(!v || valid ? '' : 'Bitte die vollständige Nummer mit Vorwahl eingeben, z. B. 0170 1234567.');
+  };
+  input.addEventListener('input', check);
+  input.addEventListener('change', check);
+  check();
+}
+
 export function initLeadForm(form, getEstimate) {
   const status = form.querySelector('[data-status]');
   const submit = form.querySelector('button[type=submit]');
-  // Kein Termin in der Vergangenheit
-  form.elements.date.min = new Date().toISOString().slice(0, 10);
+  // Kein Termin in der Vergangenheit oder vor der Eröffnung
+  const today = new Date().toISOString().slice(0, 10);
+  form.elements.date.min = today > FIRST_DATE ? today : FIRST_DATE;
+  checkPhone(form.elements.phone);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -136,6 +151,7 @@ export function initLeadForm(form, getEstimate) {
 
 /** Rückruf-Formular (nur Name + Telefon) – landet in derselben Tabelle wie die Anfragen */
 export function initCallbackForm(form) {
+  checkPhone(form.elements.phone);
   const status = form.querySelector('[data-status]');
   const submit = form.querySelector('button[type=submit]');
 

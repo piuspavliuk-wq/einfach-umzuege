@@ -20,6 +20,9 @@ export const KLEINUNTERNEHMER = true;
 // Geladen wird es erst nach Einwilligung des Besuchers (src/analytics.js).
 export const GOOGLE_TAG_ID = '';
 
+// Frühester buchbarer Umzugstermin (Eröffnung). Liegt das Datum in der Vergangenheit, gilt automatisch „ab heute".
+export const FIRST_DATE = '2027-01-02';
+
 // Firmensitz: Startpunkt der Anfahrt
 export const BASE = { name: 'Raunheim', lat: 50.0097, lon: 8.4536 };
 
