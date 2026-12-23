@@ -79,7 +79,7 @@ if (GOOGLE_TAG_ID) {
   document.addEventListener('click', (e) => {
     const href = e.target.closest?.('a[href]')?.getAttribute('href') ?? '';
     if (href.startsWith('https://wa.me/')) { track('whatsapp_click'); convert('whatsapp'); }
-    else if (href.startsWith('tel:')) { track('phone_click'); convert('phone'); }
+    else if (href.startsWith('tel:')) { track('phone_click'); convert('phone', { value: 1.0, currency: 'EUR' }); }
   });
   if (state === 'granted') load();
   else if (state !== 'denied') askConsent();

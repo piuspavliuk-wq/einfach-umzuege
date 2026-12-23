@@ -26,8 +26,8 @@ export const FIRST_DATE = '2027-01-02';
 // Google-Ads-Conversions (send_to aus dem Ereignis-Snippet in Google Ads). Leer = wird nicht gesendet.
 export const CONVERSIONS = {
   lead: 'AW-18611195399/3HCcCPyQmtMdEIecwapF', // abgeschickte Anfrage (Danke-Seite)
-  whatsapp: '',
-  phone: '',
+  whatsapp: 'AW-18611195399/zIpTCIX8mdMdEIecwapF', // Klick auf einen WhatsApp-Link
+  phone: 'AW-18611195399/oxwvCIj8mdMdEIecwapF', // Klick auf die Telefonnummer
 };
 
 // Firmensitz: Startpunkt der Anfahrt
