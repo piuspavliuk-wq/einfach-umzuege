@@ -23,6 +23,13 @@ export const GOOGLE_TAG_ID = 'GTM-N6R49238';
 // Frühester buchbarer Umzugstermin (Eröffnung). Liegt das Datum in der Vergangenheit, gilt automatisch „ab heute".
 export const FIRST_DATE = '2027-01-02';
 
+// Google-Ads-Conversions (send_to aus dem Ereignis-Snippet in Google Ads). Leer = wird nicht gesendet.
+export const CONVERSIONS = {
+  lead: 'AW-18611195399/3HCcCPyQmtMdEIecwapF', // abgeschickte Anfrage (Danke-Seite)
+  whatsapp: '',
+  phone: '',
+};
+
 // Firmensitz: Startpunkt der Anfahrt
 export const BASE = { name: 'Raunheim', lat: 50.0097, lon: 8.4536 };
 

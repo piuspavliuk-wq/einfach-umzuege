@@ -1,4 +1,4 @@
-import { GOOGLE_TAG_ID } from './config.js';
+import { CONVERSIONS, GOOGLE_TAG_ID } from './config.js';
 
 // Google Tag – wird erst nach Einwilligung geladen (§ 25 TDDDG). Ohne GOOGLE_TAG_ID passiert hier nichts.
 // Ereignisse: page_view (automatisch, auch /danke), generate_lead, whatsapp_click, phone_click
@@ -26,6 +26,11 @@ function load() {
   script.src = `https://www.googletagmanager.com/${isContainer ? 'gtm.js' : 'gtag/js'}?id=${encodeURIComponent(GOOGLE_TAG_ID)}`;
   document.head.append(script);
   pending.splice(0).forEach(([name, params]) => gtag('event', name, params));
+}
+
+/** Google-Ads-Conversion senden, falls dafür ein send_to hinterlegt ist */
+export function convert(kind, params = {}) {
+  if (CONVERSIONS[kind]) track('conversion', { send_to: CONVERSIONS[kind], ...params });
 }
 
 export function track(name, params = {}) {
@@ -73,8 +78,8 @@ if (GOOGLE_TAG_ID) {
   // Alle Links auf der Seite, auch später eingefügte
   document.addEventListener('click', (e) => {
     const href = e.target.closest?.('a[href]')?.getAttribute('href') ?? '';
-    if (href.startsWith('https://wa.me/')) track('whatsapp_click');
-    else if (href.startsWith('tel:')) track('phone_click');
+    if (href.startsWith('https://wa.me/')) { track('whatsapp_click'); convert('whatsapp'); }
+    else if (href.startsWith('tel:')) { track('phone_click'); convert('phone'); }
   });
   if (state === 'granted') load();
   else if (state !== 'denied') askConsent();
