@@ -2,8 +2,8 @@
 // Die gleichen Werte stehen im Schema.org-Block in index.html.
 export const COMPANY = {
   name: 'Einfach Umzüge',
-  phone: '+49 15568 716603',
-  whatsapp: '4915568716603',         // ohne + und Leerzeichen
+  phone: '+49 1520 4763224',
+  whatsapp: '4915204763224',         // ohne + und Leerzeichen
   email: 'anfrage@einfach-umzuege.de', // für Kunden und Anfragen (Impressum: kontakt@)
 };
 

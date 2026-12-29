@@ -9,7 +9,7 @@
 // Optional: andere Empfänger-Adresse. Leer = E-Mail an das Google-Konto, dem dieses Skript gehört.
 const NOTIFY_EMAIL = ''; // z. B. 'name@gmail.com' – im Google-Editor eintragen, nicht im öffentlichen Repo
 // Wird unter der /exec-URL angezeigt – so lässt sich prüfen, ob die neue Version veröffentlicht ist
-const VERSION = 6;
+const VERSION = 7;
 // true = Hinweis nach § 19 UStG in der Bestätigung (gleicher Schalter wie in src/config.js)
 const KLEINUNTERNEHMER = true;
 const PRICE_LABEL = `Ihr Festpreis (Endpreis${KLEINUNTERNEHMER ? ', gemäß § 19 UStG ohne Umsatzsteuer' : ''})`;
@@ -20,7 +20,7 @@ const SHEET_NAME = 'Anfragen';
 
 // Bestätigung an den Kunden: Absender/Antwortadresse
 const CUSTOMER_FROM = { email: 'anfrage@einfach-umzuege.de', name: 'Einfach Umzüge' };
-const COMPANY = { phone: '+49 15568 716603', whatsapp: '4915568716603', site: 'https://www.einfach-umzuege.de',
+const COMPANY = { phone: '+49 1520 4763224', whatsapp: '4915204763224', site: 'https://www.einfach-umzuege.de',
   address: 'Einfach Umzüge · Inh. Bohdan Pavliuk · Römerstraße 16 · 65479 Raunheim' };
 // Echter Absender anfrage@… über Brevo: API-Schlüssel unter „Projekteinstellungen → Skripteigenschaften"
 // als BREVO_API_KEY eintragen (nicht hier im Code!). Ohne Schlüssel: Versand über Gmail mit Antwortadresse anfrage@.
